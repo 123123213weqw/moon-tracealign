@@ -1,7 +1,7 @@
 ///|
 priv struct QueueItem {
   distance : Int64
-  node : Int
+  node : Int32
 }
 
 ///|
@@ -15,7 +15,9 @@ fn queue_push(heap : Array[QueueItem], item : QueueItem) -> Unit {
   let mut index = heap.length() - 1
   while index > 0 {
     let parent = (index - 1) / 2
-    if !before(item, heap[parent]) { break }
+    if !before(item, heap[parent]) {
+      break
+    }
     heap[index] = heap[parent]
     index = parent
   }
@@ -24,7 +26,9 @@ fn queue_push(heap : Array[QueueItem], item : QueueItem) -> Unit {
 
 ///|
 fn queue_pop(heap : Array[QueueItem]) -> QueueItem? {
-  if heap.is_empty() { return None }
+  if heap.is_empty() {
+    return None
+  }
   let result = heap[0]
   let last = heap[heap.length() - 1]
   ignore(heap.pop())
@@ -35,7 +39,9 @@ fn queue_pop(heap : Array[QueueItem]) -> QueueItem? {
       if child + 1 < heap.length() && before(heap[child + 1], heap[child]) {
         child += 1
       }
-      if !before(heap[child], last) { break }
+      if !before(heap[child], last) {
+        break
+      }
       heap[index] = heap[child]
       index = child
     }
