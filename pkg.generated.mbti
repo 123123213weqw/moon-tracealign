@@ -1,0 +1,88 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "123123213weqw/moon_tracealign"
+
+// Values
+pub fn align(Net, Array[String], costs? : Costs, limits? : Limits) -> Alignment raise AlignmentError
+
+pub fn default_costs() -> Costs
+
+pub fn default_limits() -> Limits
+
+pub fn net_from_json(Json) -> Net raise AlignmentError
+
+pub fn replay(Net, Array[String], Array[Move], costs? : Costs, limits? : Limits) -> Replay raise AlignmentError
+
+pub fn run_request(Json) -> Json raise AlignmentError
+
+// Errors
+pub(all) suberror AlignmentError {
+  Invalid(String)
+  Limit(String)
+  NoAlignment
+}
+pub fn AlignmentError::code(Self) -> String
+pub fn AlignmentError::message(Self) -> String
+
+// Types and methods
+pub(all) struct Alignment {
+  cost : Int64
+  moves : Array[Move]
+  visited_states : Int
+  discovered_states : Int
+  explored_edges : Int
+}
+
+pub(all) struct Costs {
+  synchronous : Int
+  log_move : Int
+  model_move : Int
+  silent : Int
+}
+
+pub(all) struct Limits {
+  states : Int
+  edges : Int
+  tokens : Int
+}
+
+pub(all) enum Move {
+  Synchronous(Int)
+  LogOnly
+  ModelOnly(Int)
+}
+
+pub struct Net {
+  // private fields
+}
+pub fn Net::final_marking(Self) -> Array[Int]
+pub fn Net::initial_marking(Self) -> Array[Int]
+pub fn Net::new(Array[String], Array[Transition], Array[Int], Array[Int]) -> Self raise AlignmentError
+pub fn Net::place_names(Self) -> Array[String]
+
+pub(all) struct Replay {
+  cost : Int64
+  consumed : Int
+  marking : Array[Int]
+  steps : Array[ReplayStep]
+}
+
+pub(all) struct ReplayStep {
+  kind : String
+  transition : String?
+  label : String?
+  event_index : Int?
+  cost : Int
+  before : Array[Int]
+  after : Array[Int]
+}
+
+pub(all) struct Transition {
+  id : String
+  label : String?
+  consume : Array[Int]
+  produce : Array[Int]
+}
+
+// Type aliases
+
+// Traits

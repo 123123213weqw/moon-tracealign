@@ -36,23 +36,31 @@ fn integer(value : Json) -> Int raise AlignmentError {
 
 ///|
 fn integers(value : Json) -> Array[Int] raise AlignmentError {
+  let values = array(value)
+  if values.length() > 64 { raise Invalid("marking or arc vector exceeds 64 places") }
   let result = []
-  for value in array(value) { result.push(integer(value)) }
+  for value in values { result.push(integer(value)) }
   result
 }
 
 ///|
 fn strings(value : Json) -> Array[String] raise AlignmentError {
+  let values = array(value)
+  if values.length() > 10000 { raise Limit("string sequence length") }
   let result = []
-  for value in array(value) { result.push(string(value)) }
+  for value in values { result.push(string(value)) }
   result
 }
 
 ///|
 pub fn net_from_json(value : Json) -> Net raise AlignmentError {
   let fields = object(value, ["places", "transitions", "initial", "final"])
+  let places = strings(required(fields, "places"))
+  if places.is_empty() || places.length() > 64 { raise Invalid("expected 1 to 64 places") }
+  let input = array(required(fields, "transitions"))
+  if input.length() > 256 { raise Invalid("expected at most 256 transitions") }
   let transitions : Array[Transition] = []
-  for value in array(required(fields, "transitions")) {
+  for value in input {
     let t = object(value, ["id", "label", "consume", "produce"])
     let label = match required(t, "label") {
       Null => None
@@ -64,7 +72,7 @@ pub fn net_from_json(value : Json) -> Net raise AlignmentError {
     })
   }
   Net::new(
-    strings(required(fields, "places")),
+    places,
     transitions, integers(required(fields, "initial")), integers(required(fields, "final")),
   )
 }
