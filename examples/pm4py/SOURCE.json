@@ -1,0 +1,12 @@
+{
+  "repository": "process-intelligence-solutions/pm4py",
+  "commit": "22ca3099ba0a4426695453fa1eeaf8fa62c4c381",
+  "files": {
+    "running-example.pnml": "https://raw.githubusercontent.com/process-intelligence-solutions/pm4py/22ca3099ba0a4426695453fa1eeaf8fa62c4c381/tests/input_data/running-example.pnml",
+    "running-example.xes": "https://raw.githubusercontent.com/process-intelligence-solutions/pm4py/22ca3099ba0a4426695453fa1eeaf8fa62c4c381/tests/input_data/running-example.xes"
+  },
+  "sha256": {
+    "running-example.pnml": "4b4ce13c752978c20f8265402cd69a302050f71ab95e717145ec8e8a1427417a",
+    "running-example.xes": "663cd7b1da01cd024291e527a46079e0e7676fcf3a81ca8f5dee070b073c5df9"
+  }
+}
