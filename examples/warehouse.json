@@ -1,0 +1,54 @@
+{
+  "net": {
+    "places": [
+      "stock",
+      "packed",
+      "end"
+    ],
+    "transitions": [
+      {
+        "id": "pack",
+        "label": "pack",
+        "consume": [
+          2,
+          0,
+          0
+        ],
+        "produce": [
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "id": "ship",
+        "label": "ship",
+        "consume": [
+          0,
+          2,
+          0
+        ],
+        "produce": [
+          0,
+          0,
+          2
+        ]
+      }
+    ],
+    "initial": [
+      2,
+      0,
+      0
+    ],
+    "final": [
+      0,
+      0,
+      2
+    ]
+  },
+  "trace": [
+    "pack",
+    "scan-extra",
+    "ship"
+  ]
+}

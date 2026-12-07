@@ -1,0 +1,69 @@
+{
+  "net": {
+    "places": [
+      "start",
+      "pending",
+      "end"
+    ],
+    "transitions": [
+      {
+        "id": "open",
+        "label": "open",
+        "consume": [
+          1,
+          0,
+          0
+        ],
+        "produce": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "id": "retry",
+        "label": "retry",
+        "consume": [
+          0,
+          1,
+          0
+        ],
+        "produce": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "id": "close",
+        "label": "close",
+        "consume": [
+          0,
+          1,
+          0
+        ],
+        "produce": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "initial": [
+      1,
+      0,
+      0
+    ],
+    "final": [
+      0,
+      0,
+      1
+    ]
+  },
+  "trace": [
+    "open",
+    "retry",
+    "retry",
+    "close"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "net": {
+    "places": [
+      "start",
+      "build",
+      "review",
+      "build_done",
+      "review_done",
+      "end"
+    ],
+    "transitions": [
+      {
+        "id": "split",
+        "label": null,
+        "consume": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "produce": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "build",
+        "label": "build",
+        "consume": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "produce": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "review",
+        "label": "review",
+        "consume": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "produce": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "id": "release",
+        "label": "release",
+        "consume": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "produce": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "initial": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "final": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "trace": [
+    "build",
+    "release"
+  ]
+}
