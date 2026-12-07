@@ -26,6 +26,9 @@ pub fn replay(
   limits? : Limits = default_limits(),
 ) -> Replay raise AlignmentError {
   validate_options(trace, costs, limits)
+  for count in net.initial {
+    if count > limits.tokens { raise Limit("initial marking tokens") }
+  }
   if moves.length() > limits.edges { raise Limit("replay steps") }
   let mut marking = net.initial.copy()
   let mut position = 0
