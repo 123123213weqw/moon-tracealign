@@ -1,0 +1,3 @@
+examples/pm4py/running-example.pnml -text
+examples/pm4py/running-example.xes -text
+examples/pm4py/LICENSE -text
